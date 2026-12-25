@@ -18,7 +18,6 @@ for (const p of projekte) {
   karte.href = p.link;
   karte.target = "_blank";
   karte.rel = "noopener";
-  // Profilbild des Erstellers automatisch aus dem GitHub-Link holen
   const url = new URL(p.link, location.href);
   const name = url.pathname.split("/")[1];
   if (url.hostname.endsWith("github.com") && name) {
@@ -27,7 +26,7 @@ for (const p of projekte) {
     const bild = document.createElement("img");
     bild.src = `https://github.com/${name}.png?size=112`;
     bild.alt = "";
-    bild.onerror = () => bild.remove(); // kein kaputtes Bild, falls es den Namen nicht gibt
+    bild.onerror = () => bild.remove(); 
     besitzer.append(bild, name);
     karte.append(besitzer);
   }
@@ -53,7 +52,6 @@ function uebergang() {
 }
 addEventListener("scroll", uebergang, { passive: true });
 
-// Sternenhimmel
 const canvas = document.getElementById("sterne");
 const ctx = canvas.getContext("2d");
 let sterne = [];
