@@ -1,0 +1,45 @@
+:root { color-scheme: dark; --void:#000; --text:#eef0ff; --soft:#b9bfe6; --ice:#9fd8ff; --dawn:#ffb38a; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--void); color:var(--text); font:1.05rem/1.7 Arial,Helvetica,sans-serif; }
+
+/* Feste Hintergrund-Ebenen: bewegen sich beim Scrollen nicht mit */
+#sterne, #planet { position:fixed; pointer-events:none; }
+#sterne { z-index:-2; top:0; left:0; width:100%; height:100lvh; }
+#planet { z-index:-1; width:220vmax; height:220vmax; border-radius:50%; left:50%; top:78vh;
+  transform:translateX(-50%);
+  background:radial-gradient(circle at 50% 0, #24306e, #0d1238 18%, #070a1f 35%);
+  border-top:2px solid var(--dawn);
+  box-shadow:0 -8px 40px #ffb38a66, 0 -30px 120px #5a7dff55; }
+
+header { min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; padding:3rem 1.5rem 24vh; }
+h1 { font-size:clamp(2.5rem,8vw,5.5rem); line-height:1.05; font-weight:700; }
+header p { max-width:60ch; margin-top:1.5rem; color:var(--soft); }
+.button { margin-top:2rem; color:var(--text); text-decoration:none; padding:.7rem 1.6rem;
+  border:1px solid var(--ice); border-radius:99px; }
+.button:hover, .button:focus-visible { background:var(--ice); color:var(--void); }
+
+main { min-height:100svh; max-width:1150px; margin:0 auto; padding:6rem 1.5rem; }
+h2 { text-align:center; font-size:clamp(2rem,5vw,3rem); margin-bottom:3rem; }
+
+/* Passt sich an jede Anzahl an, die letzte Reihe bleibt zentriert */
+#projekte-liste { display:flex; flex-wrap:wrap; justify-content:center; gap:1.5rem; }
+.karte { flex:1 1 280px; max-width:360px; display:flex; flex-direction:column; padding:1.6rem;
+  background:#000c; border:1px solid #fff3; border-radius:16px;
+  color:inherit; text-decoration:none; overflow-wrap:anywhere;
+  opacity:0; translate:0 30px; transition:opacity .6s, translate .6s, border-color .2s; }
+.karte.sichtbar { opacity:1; translate:0 0; }
+.karte:hover, .karte:focus-visible { border-color:var(--ice); }
+.karte h3 { font-size:1.3rem; }
+.karte p { color:var(--soft); margin:.6rem 0 1.2rem; flex:1; }
+.karte small { color:var(--dawn); }
+
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .karte { transition:none; translate:0 0; }
+}
+
+/* Profilbild auf den Projektkarten */
+.besitzer { display:flex; align-items:center; gap:.8rem; margin-bottom:1rem; color:var(--soft); }
+.besitzer img { width:56px; height:56px; border-radius:50%; border:2px solid var(--dawn); }
