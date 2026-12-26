@@ -2,6 +2,7 @@ const projekte = [
   { name: "Digital-Wardrobe", text: "Daily Ki outfit picker mit klamotten bewertung durch Gemini.", technik: "HTML, CSS, Python", link: "https://github.com/bread1405/digital-wardrobe" },
   { name: "githublinktransformer", text: "Ein Tool, um GitHubIssues Links in Discord gerechte markdowns zu transformieren.", technik: "Python", link: "https://github.com/bread1405/githublinktransformer" },
   { name: "Personal-Website", text: "Eine website über mich und meine projekte.", technik: "HTML, CSS, JavaScript", link: "https://github.com/bread1405/personal-website" },
+  { name: "Krume", text: "A very simple Browser with an Ad-Blocker.", technik: "HTML, JavaScript", link: "https://github.com/bread1405/Krume" },
 ];
 
 
